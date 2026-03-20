@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火柴人求生 (Stick Survivor)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="ui-layer">
+            <div id="hud">
+                <div id="hp-bar-container">
+                    <div id="hp-bar"></div>
+                </div>
+                <div id="xp-bar-container">
+                    <div id="xp-bar"></div>
+                </div>
+                <div id="timer">00:00</div>
+                <div id="level">Lv. 1</div>
+            </div>
+            <div id="start-screen" class="screen active">
+                <h1>火柴人无限求生</h1>
+                <p>WASD 移动 | 自动攻击</p>
+                <button id="start-btn">开始游戏</button>
+            </div>
+            <div id="game-over-screen" class="screen hidden">
+                <h1>游戏结束</h1>
+                <p>生存时间: <span id="final-time">00:00</span></p>
+                <button id="restart-btn">再试一次</button>
+            </div>
+            <div id="upgrade-screen" class="screen hidden">
+                <h2>升级了！</h2>
+                <div id="upgrade-options">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+</body>
+
+</html>

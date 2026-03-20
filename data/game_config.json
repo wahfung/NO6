@@ -1,0 +1,297 @@
+{
+    "player": {
+        "speed": 200,
+        "maxHealth": 100,
+        "pickupRange": 100
+    },
+    "enemies": {
+        "basic": {
+            "hp": 20,
+            "speed": 100,
+            "damage": 10,
+            "color": "#e74c3c",
+            "radius": 15,
+            "xp": 10
+        },
+        "fast": {
+            "hp": 10,
+            "speed": 180,
+            "damage": 5,
+            "color": "#f39c12",
+            "radius": 10,
+            "xp": 15
+        },
+        "tank": {
+            "hp": 80,
+            "speed": 60,
+            "damage": 20,
+            "color": "#8e44ad",
+            "radius": 25,
+            "xp": 30
+        },
+        "boss": {
+            "hp": 1000,
+            "speed": 85,
+            "damage": 40,
+            "color": "#c0392b",
+            "radius": 50,
+            "xp": 500
+        }
+    },
+    "weapons": {
+        "magic_missile": {
+            "name": "魔法飞弹",
+            "type": "projectile",
+            "damage": 15,
+            "cooldown": 1.0,
+            "speed": 400,
+            "count": 1,
+            "penetrate": 1,
+            "color": "#3498db",
+            "maxLevel": 8,
+            "upgrades": {
+                "2": { "damage": 5 },
+                "3": { "count": 1 },
+                "4": { "damage": 5, "penetrate": 1 },
+                "5": { "count": 1 },
+                "6": { "damage": 10 },
+                "7": { "cooldown": -0.2 },
+                "8": { "count": 1, "damage": 10 }
+            }
+        },
+        "axe_circle": {
+            "name": "回旋斧",
+            "type": "orbit",
+            "damage": 25,
+            "speed": 2,
+            "count": 1,
+            "radius": 80,
+            "color": "#95a5a6",
+            "maxLevel": 8,
+            "upgrades": {
+                "2": { "damage": 10 },
+                "3": { "count": 1 },
+                "4": { "radius": 20 },
+                "5": { "damage": 15 },
+                "6": { "count": 1 },
+                "7": { "speed": 0.5 },
+                "8": { "count": 1, "damage": 20 }
+            }
+        },
+        "lightning_ring": {
+            "name": "闪电环",
+            "type": "aoe",
+            "damage": 45,
+            "cooldown": 2.5,
+            "radius": 150,
+            "color": "#9b59b6",
+            "maxLevel": 8,
+            "upgrades": {
+                "2": { "damage": 15 },
+                "3": { "radius": 40 },
+                "4": { "cooldown": -0.4 },
+                "5": { "damage": 20 },
+                "6": { "radius": 40 },
+                "7": { "cooldown": -0.4 },
+                "8": { "damage": 35, "radius": 60 }
+            }
+        },
+        "flame_wave": {
+            "name": "烈焰波",
+            "type": "cone",
+            "damage": 35,
+            "cooldown": 1.2,
+            "range": 180,
+            "angle": 70,
+            "color": "#e67e22",
+            "maxLevel": 8,
+            "upgrades": {
+                "2": { "damage": 12 },
+                "3": { "angle": 15 },
+                "4": { "range": 40 },
+                "5": { "damage": 15 },
+                "6": { "cooldown": -0.2 },
+                "7": { "angle": 20 },
+                "8": { "damage": 25, "range": 60 }
+            }
+        },
+        "frost_nova": {
+            "name": "冰霜新星",
+            "type": "nova",
+            "damage": 30,
+            "cooldown": 3.0,
+            "radius": 130,
+            "slowDuration": 3.0,
+            "slowAmount": 0.4,
+            "color": "#1abc9c",
+            "maxLevel": 8,
+            "upgrades": {
+                "2": { "damage": 12 },
+                "3": { "slowDuration": 0.5 },
+                "4": { "radius": 30 },
+                "5": { "damage": 15, "slowAmount": -0.1 },
+                "6": { "cooldown": -0.5 },
+                "7": { "radius": 35 },
+                "8": { "damage": 25, "slowDuration": 1.5 }
+            }
+        }
+    },
+    "skills": {
+        "critical_strike": {
+            "name": "暴击",
+            "description": "攻击有几率造成双倍伤害",
+            "maxLevel": 5,
+            "baseChance": 0.05,
+            "chancePerLevel": 0.05,
+            "linkages": ["magic_missile", "axe_circle", "flame_wave"]
+        },
+        "area_mastery": {
+            "name": "范围精通",
+            "description": "增加所有范围效果",
+            "maxLevel": 5,
+            "baseBonus": 0.1,
+            "bonusPerLevel": 0.1,
+            "linkages": ["lightning_ring", "frost_nova", "flame_wave"]
+        },
+        "cooldown_reduction": {
+            "name": "冷却缩减",
+            "description": "减少所有武器冷却时间",
+            "maxLevel": 5,
+            "baseReduction": 0.05,
+            "reductionPerLevel": 0.05,
+            "linkages": ["magic_missile", "lightning_ring", "frost_nova", "flame_wave"]
+        },
+        "projectile_speed": {
+            "name": "弹速提升",
+            "description": "提高投射物速度",
+            "maxLevel": 5,
+            "baseBonus": 0.1,
+            "bonusPerLevel": 0.1,
+            "linkages": ["magic_missile"]
+        },
+        "orbit_speed": {
+            "name": "环绕加速",
+            "description": "提高环绕武器旋转速度",
+            "maxLevel": 5,
+            "baseBonus": 0.15,
+            "bonusPerLevel": 0.15,
+            "linkages": ["axe_circle"]
+        }
+    },
+    "upgrades": [
+        {
+            "id": "spd_up",
+            "name": "神行太保",
+            "type": "stat",
+            "stat": "speed",
+            "value": 20,
+            "desc": "移动速度 +20%"
+        },
+        {
+            "id": "hp_up",
+            "name": "强壮体魄",
+            "type": "stat",
+            "stat": "maxHealth",
+            "value": 25,
+            "desc": "生命上限 +25"
+        },
+        {
+            "id": "wpn_axe",
+            "name": "解锁回旋斧",
+            "type": "weapon",
+            "weaponId": "axe_circle",
+            "desc": "获得自动旋转的斧头"
+        },
+        {
+            "id": "wpn_lightning",
+            "name": "解锁闪电环",
+            "type": "weapon",
+            "weaponId": "lightning_ring",
+            "desc": "周期性释放闪电攻击周围敌人"
+        },
+        {
+            "id": "wpn_flame",
+            "name": "解锁烈焰波",
+            "type": "weapon",
+            "weaponId": "flame_wave",
+            "desc": "向前方释放扇形火焰"
+        },
+        {
+            "id": "wpn_frost",
+            "name": "解锁冰霜新星",
+            "type": "weapon",
+            "weaponId": "frost_nova",
+            "desc": "释放冰霜减速周围敌人"
+        },
+        {
+            "id": "wpn_missile_up",
+            "name": "飞弹强化",
+            "type": "weapon_upgrade",
+            "weaponId": "magic_missile",
+            "desc": "魔法飞弹升级"
+        },
+        {
+            "id": "wpn_axe_up",
+            "name": "回旋斧强化",
+            "type": "weapon_upgrade",
+            "weaponId": "axe_circle",
+            "desc": "回旋斧升级"
+        },
+        {
+            "id": "wpn_lightning_up",
+            "name": "闪电环强化",
+            "type": "weapon_upgrade",
+            "weaponId": "lightning_ring",
+            "desc": "闪电环升级"
+        },
+        {
+            "id": "wpn_flame_up",
+            "name": "烈焰波强化",
+            "type": "weapon_upgrade",
+            "weaponId": "flame_wave",
+            "desc": "烈焰波升级"
+        },
+        {
+            "id": "wpn_frost_up",
+            "name": "冰霜新星强化",
+            "type": "weapon_upgrade",
+            "weaponId": "frost_nova",
+            "desc": "冰霜新星升级"
+        },
+        {
+            "id": "skill_crit",
+            "name": "暴击",
+            "type": "skill",
+            "skillId": "critical_strike",
+            "desc": "攻击有几率造成双倍伤害"
+        },
+        {
+            "id": "skill_area",
+            "name": "范围精通",
+            "type": "skill",
+            "skillId": "area_mastery",
+            "desc": "增加所有范围效果"
+        },
+        {
+            "id": "skill_cdr",
+            "name": "冷却缩减",
+            "type": "skill",
+            "skillId": "cooldown_reduction",
+            "desc": "减少所有武器冷却时间"
+        },
+        {
+            "id": "skill_proj_spd",
+            "name": "弹速提升",
+            "type": "skill",
+            "skillId": "projectile_speed",
+            "desc": "提高投射物速度"
+        },
+        {
+            "id": "skill_orbit_spd",
+            "name": "环绕加速",
+            "type": "skill",
+            "skillId": "orbit_speed",
+            "desc": "提高环绕武器旋转速度"
+        }
+    ]
+}
