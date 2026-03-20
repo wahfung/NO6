@@ -19,7 +19,7 @@
 
 ## 运行方式 (Vite)
 1. 确保安装了 Node.js。
-2. 在 `1226` 目录下运行 `npm install` 安装依赖。
+2. 在目录下运行 `npm install` 安装依赖。
 3. 运行 `npm run dev` 启动本地开发服务器。
 4. 按住 `Ctrl` (Windows) 或 `Cmd` (Mac) 点击终端显示的链接（如 `http://localhost:5173`）打开游戏。
 
